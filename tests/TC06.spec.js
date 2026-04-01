@@ -17,7 +17,7 @@ const EXPECT_EMPTY_MSG = 'There are no items in this List';
 
 test.beforeAll('Launch Amazon, sign in and prepare wishlist', async({browser})=>{
     // browser = await chromium.launch();
-    context = await browser.newContext({storageState: 'storageState.json'});
+    context = await browser.newContext();
     page = await context.newPage();
 
     await page.goto('/');
@@ -31,12 +31,12 @@ test.beforeAll('Launch Amazon, sign in and prepare wishlist', async({browser})=>
     await dashboard.validateDashboardPage('https://www.amazon.in');
 
     // Sign in once for all tests
-    // await dashboard.clickOnUserAccount();
-    // await signIn.enterEmail(user.email);
-    // await signIn.clickContinue();
-    // await signIn.enterPassword(user.password);
-    // await signIn.clickSignIn();
-    // await signIn.validateUserLogin(user.name);
+    await dashboard.clickOnUserAccount();
+    await signIn.enterEmail(user.email);
+    await signIn.clickContinue();
+    await signIn.enterPassword(user.password);
+    await signIn.clickSignIn();
+    await signIn.validateUserLogin(user.name);
 
     // Prepare wishlist items used by tests (adds 3 items) to keep tests independent
     await dashboard.enterSearchItem(SEARCH_TERM);

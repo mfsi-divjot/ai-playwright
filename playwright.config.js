@@ -2,7 +2,6 @@
 const { defineConfig, devices } = require('@playwright/test');
 
 module.exports = defineConfig({
-  globalSetup: require.resolve('./global-setup.js'),
   testDir : './tests', // for ui tests
   // testDir : './api-tests', // for api tests
   // reporter : 'html',
@@ -27,7 +26,6 @@ module.exports = defineConfig({
   use : {
     baseURL : 'https://www.amazon.in',  // ui
     // baseURL : 'https://restful-booker.herokuapp.com', // api
-    storageState: 'storageState.json',
     browserName : 'chromium',
     headless : false,
     viewport : null,

@@ -21,8 +21,6 @@ test.beforeAll('Launch Amazon, sign in and prepare wishlist', async({browser})=>
     page = await context.newPage();
 
     await page.goto('/');
-    // await page.waitForLoadState('networkidle');
-    
 
     dashboard = new Dashboard(page);
     productList = new ProductList(page);

@@ -6,7 +6,7 @@ const ProductDetail = require('../pageObjects/ProductDetail');
 const SignIn = require('../pageObjects/SignIn');
 const Wishlist = require('../pageObjects/Wishlist');
 
-// ...existing code...
+// Updated AI Code
 
 let context, page;
 let dashboard, productList, productDetail, signIn, wishlist, productInfo;
